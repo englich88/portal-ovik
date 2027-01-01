@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Портал ОВиК</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#101827;color:#fff;font-family:Arial,sans-serif}
+header{background:#17263d;padding:22px;text-align:center;border-bottom:1px solid #344963}
+header h1{color:#55c7ff;margin:0}
+header p{color:#aabbd0}
+main{max-width:1000px;margin:25px auto;padding:15px}
+h2{color:#55c7ff}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px}
+.card{background:#1d2b40;padding:22px;border-radius:14px;border:1px solid #344963}
+.card h3{margin-top:0}
+.card p{color:#bdc9d8}
+button{background:#087eb5;color:white;border:0;padding:12px 18px;border-radius:8px;font-size:15px;cursor:pointer}
+button:hover{background:#09628c}
+.back{margin-bottom:20px;background:#344963}
+.info{background:#17263d;padding:16px;border-radius:12px;margin:15px 0}
+.hidden{display:none}
+footer{text-align:center;padding:30px;color:#8294aa}
+</style>
+</head>
+<body>
+
+<header>
+<h1>ПОРТАЛ ОВиК</h1>
+<p>Централизованная система обслуживания объекта</p>
+</header>
+
+<main>
+
+<section id="home">
+<h2>Наш объект</h2>
+<p>Выберите здание для работы</p>
+
+<div class="grid">
+<div class="card">
+<h3>ЦПС</h3>
+<p>Центральная производственная площадка</p>
+<p>35 установок</p>
+<button onclick="openBuilding('cps')">Открыть здание →</button>
+</div>
+
+<div class="card">
+<h3>УСТК-1</h3>
+<p>Первое здание</p>
+<p>27 установок</p>
+<button onclick="openBuilding('ustk1')">Открыть здание →</button>
+</div>
+
+<div class="card">
+<h3>УСТК-2</h3>
+<p>Второе здание</p>
+<p>10 установок</p>
+<button onclick="openBuilding('ustk2')">Открыть здание →</button>
+</div>
+</div>
+
+<h2>Разделы портала</h2>
+<div class="grid">
+<div class="card"><h3>Оборудование</h3><p>Общий перечень установок</p></div>
+<div class="card"><h3>График работ</h3><p>Плановое обслуживание</p></div>
+<div class="card"><h3>Фотоотчёты</h3><p>Фотографии до и после</p></div>
+<div class="card"><h3>Отчёты</h3><p>Контроль выполнения работ</p></div>
+</div>
+</section>
+
+<section id="building" class="hidden">
+<button class="back" onclick="goHome()">← Назад к зданиям</button>
+<h2 id="buildingTitle"></h2>
+<div class="info">
+<p>Раздел технического обслуживания</p>
+<p id="buildingCount"></p>
+</div>
+<div class="grid">
+<div class="card">
+<h3>Оборудование</h3>
+<p>Список вентиляционных установок здания.</p>
+<button onclick="showMessage('Раздел оборудования')">Открыть</button>
+</div>
+<div class="card">
+<h3>График обслуживания</h3>
+<p>Плановые работы и исполнители.</p>
+<button onclick="showMessage('График обслуживания')">Открыть</button>
+</div>
+<div class="card">
+<h3>Фотоотчёты</h3>
+<p>Фото до и после выполнения работ.</p>
+<button onclick="showMessage('Фотоотчёты')">Открыть</button>
+</div>
+<div class="card">
+<h3>Неисправности</h3>
+<p>Журнал дефектов и замечаний.</p>
+<button onclick="showMessage('Журнал неисправностей')">Открыть</button>
+</div>
+</div>
+</section>
+
+</main>
+
+<footer>ПОРТАЛ ОВиК · ЦПС · УСТК-1 · УСТК-2</footer>
+
+<script>
+const buildings={
+cps:{title:'ЦПС',count:'35 установок'},
+ustk1:{title:'УСТК-1',count:'27 установок'},
+ustk2:{title:'УСТК-2',count:'10 установок'}
+};
+
+function openBuilding(id){
+document.getElementById('home').classList.add('hidden');
+document.getElementById('building').classList.remove('hidden');
+document.getElementById('buildingTitle').textContent=buildings[id].title;
+document.getElementById('buildingCount').textContent=buildings[id].count;
+}
+
+function goHome(){
+document.getElementById('building').classList.add('hidden');
+document.getElementById('home').classList.remove('hidden');
+}
+
+function showMessage(name){
+alert(name+' — раздел будет подключён на следующем этапе.');
+}
+</script>
+
+</body>
+</html>
